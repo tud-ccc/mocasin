@@ -50,6 +50,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Show source revision
+        run: |
+          git log -1 --format='Mocasin revision: %H %s'
+
       - name: Build wheels
         run: |
           python -m pip wheel -w wheels ".[dev]"
