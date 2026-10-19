@@ -17,12 +17,12 @@ def _discrete_random(dims, mu, r, Q, func):
     for comp in mu:
         assert isinstance(comp, (int, np.integer))
     assert type(Q) == np.ndarray
+    if not np.isrealobj(Q):
+        raise ValueError("Q must have a real-valued dtype")
     n = sum(dims)
     Sigma = float(r**2) * Q @ np.transpose(Q)
     # T eigenvectors as transformation matrix
-    eigenvals, T = np.linalg.eig(Sigma)
-    eigenvals = np.real_if_close(eigenvals)
-    T = np.real_if_close(T)
+    eigenvals, T = np.linalg.eigh(Sigma)
 
     transformed, median_vec = func(
         dims, eigenvals
@@ -31,7 +31,7 @@ def _discrete_random(dims, mu, r, Q, func):
     centered = []
     for i, dim in enumerate(dims):
         centered.append([transformed[i] - median_vec[i]])
-    retransformed = np.transpose(T) @ np.array(centered)
+    retransformed = T @ np.array(centered)
 
     res = []
     for i, dim in enumerate(dims):

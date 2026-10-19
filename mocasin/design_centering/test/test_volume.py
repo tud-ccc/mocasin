@@ -4,6 +4,7 @@
 # Author: Andrés Goens
 
 import numpy as np
+import pytest
 
 from mocasin.design_centering.volume import *
 import mocasin.design_centering.sample as sample
@@ -138,6 +139,10 @@ def test_center_adaptation(
 # plot(f(lambd=1000),(mu,0,1000))
 
 
+@pytest.mark.skip(
+    reason="Needs review: the assumed radius/probability relation is not justified "
+    "for discrete_gauss. See test_radius_adaptation_feasible_fraction."
+)
 def test_radius_adaptation(
     vol_mu,
     num_samples,
@@ -182,6 +187,40 @@ def test_radius_adaptation(
         new_radius / r_set
     )  # again, no idea why it is this, I feel it should be: rel_vol_feasible / rel_vol_found
     assert np.isclose(p, target_p, atol=0.1)
+
+
+def test_radius_adaptation_feasible_fraction(
+    vol_mu,
+    num_samples,
+    seed,
+    num_iter,
+    num_procs,
+    dim,
+    Q,
+    r_set,
+    target_p,
+    mocker,
+):
+    np.random.seed(seed)
+    for _ in range(num_iter):
+        sample_set = random_s_set_test_radius(
+            vol_mu.radius, vol_mu.center, dim, num_procs, num_samples, Q, r_set
+        )
+        vol_mu.adapt_volume(sample_set, target_p, mocker.Mock())
+
+    validation_samples = 10000
+    sample_set = random_s_set_test_radius(
+        vol_mu.radius,
+        vol_mu.center,
+        dim,
+        num_procs,
+        validation_samples,
+        Q,
+        r_set,
+    )
+    feasible_fraction = len(sample_set.get_feasible()) / validation_samples
+    # Allow for sampling error and fluctuations of the adapted radius.
+    assert np.isclose(feasible_fraction, target_p, atol=0.05)
 
 
 def test_covariance_adaptation(

@@ -70,12 +70,12 @@ def test_discrete_gauss(ns, eigenv):
     )
     deviation = np.abs(mean - median_vec)
     assert np.allclose(deviation, 0, atol=0.5)
-    assert np.allclose(std, np.array([[2.28, 1.32]]), atol=0.3)
+    assert np.allclose(std, np.array([1.32, 2.28]), atol=0.3)
 
 
 def test_discrete_random(ns, mu, r, Q):
     Sigma = float(r**2) * Q @ np.transpose(Q)
-    eigenvals, _ = np.linalg.eig(Sigma)
+    eigenvals = np.linalg.eigvalsh(Sigma)
     transformed = []
     vals, median_vec = constant_nums(ns, eigenvals)
     for val in vals:
@@ -83,7 +83,7 @@ def test_discrete_random(ns, mu, r, Q):
         transformed.append(_discrete_random(ns, mu, r, Q, func))
     # perhaps instead of an expected result we should do sanity-checks (i.e. that transforming
     # back with mu, Q yields the original eigenvals)?
-    assert transformed == [
+    assert sorted(transformed) == [
         [2, 33],
         [2, 34],
         [2, 35],
