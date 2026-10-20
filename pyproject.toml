@@ -27,7 +27,7 @@ dependencies = [
     "lxml",
     "matplotlib",
     "more_itertools",
-    "mpsym @ git+https://github.com/tud-ccc/mpsym.git@support-python-3.12",
+    "mpsym @ git+https://github.com/tud-ccc/mpsym.git@python-upgrade",
     "numba>=0.59",
     "numpy",
     "pint",
