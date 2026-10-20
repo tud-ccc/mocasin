@@ -19,20 +19,27 @@ log = logging.getLogger(__name__)
 eps = 1e-8
 
 
-# Can't use `nopython` because of np.allclose apparently
-# See: https://github.com/numba/numba/pull/6286
-@nb.jit(fastmath=True, parallel=True, cache=True)
-def _calculate_gammas(grads, old_grads, xs, old_xs):
+@nb.njit(fastmath=True, parallel=True, cache=True)
+def _calculate_gammas_jit(grads, old_grads, xs, old_xs):
     gammas = np.empty(len(grads), dtype=np.float64)
     for i in nb.prange(len(grads)):
         if np.allclose(grads[i], old_grads[i]):
             gammas[i] = 1.0
             continue
         grad_diff = old_grads[i] - grads[i]
-        step_diff = (old_xs[i] - xs[i]).astype(grad_diff.dtype)
+        step_diff = old_xs[i] - xs[i]
         gamma = np.dot(step_diff, grad_diff) / np.dot(grad_diff, grad_diff)
         gammas[i] = gamma
     return gammas
+
+
+def _calculate_gammas(grads, old_grads, xs, old_xs):
+    return _calculate_gammas_jit(
+        np.ascontiguousarray(np.stack(grads), dtype=np.float64),
+        np.ascontiguousarray(np.stack(old_grads), dtype=np.float64),
+        np.ascontiguousarray(np.stack(xs), dtype=np.float64),
+        np.ascontiguousarray(np.stack(old_xs), dtype=np.float64),
+    )
 
 
 class GradientDescentMapper(BaseMapper):
