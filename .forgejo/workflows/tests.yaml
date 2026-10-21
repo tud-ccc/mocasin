@@ -56,7 +56,7 @@ jobs:
 
       - name: Build wheels
         run: |
-          python -m pip wheel -w wheels ".[dev]"
+          python -m pip wheel --no-binary=pynauty -w wheels ".[dev]"
 
       - name: Install mocasin from wheels
         run: |
