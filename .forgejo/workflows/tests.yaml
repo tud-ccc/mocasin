@@ -278,7 +278,10 @@ jobs:
               RUN_ID=$(echo "$plugin" | jq -r '.run_id')
               CURRENT_STATUS=$(echo "$plugin" | jq -r '.status')
 
-              if [ "$CURRENT_STATUS" = "success" ] || [ "$CURRENT_STATUS" = "failure" ]; then
+              if [ "$CURRENT_STATUS" = "failure" ]; then
+                ANY_FAILED=true
+                continue
+              elif [ "$CURRENT_STATUS" = "success" ]; then
                 continue
               fi
 
