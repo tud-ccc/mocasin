@@ -13,7 +13,9 @@ from mocasin.util.mapping_table import MappingTableWriter
 log = logging.getLogger(__name__)
 
 
-@hydra.main(config_path="../conf/", config_name="pareto_front.yaml")
+@hydra.main(
+    config_path="../conf/", config_name="pareto_front.yaml", version_base="1.3"
+)
 def pareto_front(cfg):
     """Pareto Front Task.
 

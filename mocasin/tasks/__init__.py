@@ -22,7 +22,7 @@ import hydra
 
 
 @hydra.main(
-    config_path="conf", config_name="find_design_center", version_base="1.1"
+    config_path="conf", config_name="find_design_center", version_base="1.3"
 )
 def find_design_center(cfg):
     """generate a mapping using the design centering algorithm"""
@@ -32,7 +32,7 @@ def find_design_center(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="enumerate_equivalent", version_base="1.1"
+    config_path="conf", config_name="enumerate_equivalent", version_base="1.3"
 )
 def enumerate_equivalent(cfg):
     """ennumerate all mappings equivalent to the given mapping"""
@@ -42,7 +42,7 @@ def enumerate_equivalent(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="generate_mapping", version_base="1.1"
+    config_path="conf", config_name="generate_mapping", version_base="1.3"
 )
 def generate_mapping(cfg):
     """Generate a mapping"""
@@ -52,7 +52,7 @@ def generate_mapping(cfg):
 
 
 @hydra.main(
-    config_path="conf/", config_name="pareto_front.yaml", version_base="1.1"
+    config_path="conf/", config_name="pareto_front.yaml", version_base="1.3"
 )
 def pareto_front(cfg):
     """Generate a pareto front of mappings"""
@@ -61,7 +61,7 @@ def pareto_front(cfg):
     pareto_front(cfg)
 
 
-@hydra.main(config_path="conf", config_name="graph_to_dot", version_base="1.1")
+@hydra.main(config_path="conf", config_name="graph_to_dot", version_base="1.3")
 def graph_to_dot(cfg):
     """Visualize a dataflow application as a dot graph"""
     from mocasin.tasks.to_dot import graph_to_dot
@@ -70,7 +70,7 @@ def graph_to_dot(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="platform_to_dot.yaml", version_base="1.1"
+    config_path="conf", config_name="platform_to_dot.yaml", version_base="1.3"
 )
 def platform_to_dot(cfg):
     """Visualize a platform as a dot graph"""
@@ -80,7 +80,7 @@ def platform_to_dot(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="mapping_to_dot.yaml", version_base="1.1"
+    config_path="conf", config_name="mapping_to_dot.yaml", version_base="1.3"
 )
 def mapping_to_dot(cfg):
     """Visualize a mapping as a dot graph"""
@@ -92,7 +92,7 @@ def mapping_to_dot(cfg):
 @hydra.main(
     config_path="conf",
     config_name="calculate_platform_embedding",
-    version_base="1.1",
+    version_base="1.3",
 )
 def calculate_platform_embedding(cfg):
     """Calculate a low-distortion embedding for a platform"""
@@ -106,7 +106,7 @@ def calculate_platform_embedding(cfg):
 @hydra.main(
     config_path="conf",
     config_name="calculate_platform_symmetries",
-    version_base="1.1",
+    version_base="1.3",
 )
 def calculate_platform_symmetries(cfg):
     """Calculate the automorphism group of a platform graph"""
@@ -117,7 +117,7 @@ def calculate_platform_symmetries(cfg):
     calculate_platform_symmetries(cfg)
 
 
-@hydra.main(config_path="conf", config_name="simulate", version_base="1.1")
+@hydra.main(config_path="conf", config_name="simulate", version_base="1.3")
 def simulate(cfg):
     """Replay traces to simulate the execution of a dataflow application on a
     given platform
@@ -128,7 +128,7 @@ def simulate(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="solve_query.yaml", version_base="1.1"
+    config_path="conf", config_name="solve_query.yaml", version_base="1.3"
 )
 def solve_query(cfg):
     """Generates a mapping based on constraints expressed in a query language"""
@@ -138,7 +138,7 @@ def solve_query(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="tetris_scheduler", version_base="1.1"
+    config_path="conf", config_name="tetris_scheduler", version_base="1.3"
 )
 def tetris_scheduler(cfg):
     """Run the Tetris scheduler for a single input state"""
@@ -148,7 +148,7 @@ def tetris_scheduler(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="tetris_manager", version_base="1.1"
+    config_path="conf", config_name="tetris_manager", version_base="1.3"
 )
 def tetris_manager(cfg):
     """Run the Tetris manager"""
@@ -157,7 +157,7 @@ def tetris_manager(cfg):
     tetris_manager(cfg)
 
 
-@hydra.main(config_path="conf", config_name="visualize", version_base="1.1")
+@hydra.main(config_path="conf", config_name="visualize", version_base="1.3")
 def visualize(cfg):
     """Visualize a mapping in the GUI"""
     from mocasin.tasks.visualize import visualize
@@ -166,7 +166,7 @@ def visualize(cfg):
 
 
 @hydra.main(
-    config_path="conf", config_name="parse_multirun", version_base="1.1"
+    config_path="conf", config_name="parse_multirun", version_base="1.3"
 )
 def parse_multirun(cfg):
     """Parse the directory structure after executing a multirun job"""
