@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=66.1"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -13,8 +13,8 @@ authors = [
 ]
 description = "A framework for modeling dataflow applications and their execution on MPSoC platforms."
 readme = "README.md"
-requires-python = ">=3.11,<3.14"
-license = {text = "ISC"}
+requires-python = ">=3.11,<3.15"
+license = "ISC"
 dependencies = [
     "arpeggio",
     "cloudpickle",
