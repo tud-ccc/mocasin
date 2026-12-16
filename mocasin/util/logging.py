@@ -48,8 +48,8 @@ class MocasinFormatter(l.Formatter):
 
         See :class:`MocasinFormatter` for details.
         """
-        # make sure not to modify the original record object
-        record = copy.deepcopy(record)
+        # Preserve exception tracebacks while leaving the original record intact.
+        record = copy.copy(record)
         # add brackets
         levelname = "[%s]" % record.levelname
         # fill with spaces
