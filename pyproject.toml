@@ -53,7 +53,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["test", "*.test"]
+exclude = ["examples", "examples.*", "test", "test.*", "*.test", "*.test.*"]
 namespaces = true
 
 [tool.black]

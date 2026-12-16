@@ -1,2 +1,3 @@
 recursive-include mocasin *.yaml
 recursive-include mocasin *.json
+prune test
