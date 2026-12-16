@@ -13,6 +13,6 @@ setup(
     version=version,
     packages=find_packages(exclude=["test", "*.test"])
     + find_namespace_packages(include=["hydra_plugins.*"]),
-    install_requires=["mocasin", "hydra-core<1.1.0"],
+    install_requires=["mocasin", "hydra-core"],
     include_package_data=True,
 )

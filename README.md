@@ -56,6 +56,14 @@ package provides a basic set of general configuration files.
 You can create your own configuration files and extend or override the default
 ones. mocasin automatically loads all configuration files located in the local `conf/` directory. If that is not sufficient for your needs you can set the environment variable `export MOCASIN_CONF_PATH=<path1>:<path2>:<...>` to contain more paths
 
+Plugins
+-------
+
+You can extend Mocasin with installable Python plugins. The
+[example plugin](examples/plugin/mocasin-example-plugin/) shows how to
+register a graph and an execution trace with Hydra and use them in a Mocasin
+simulation.
+
 Examples
 --------
 

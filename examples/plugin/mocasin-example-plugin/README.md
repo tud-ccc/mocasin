@@ -27,8 +27,7 @@ How it works
 The key part is the `hydra_plugins` namespace package which provides a
 [hydra search path plugin](https://hydra.cc/docs/advanced/plugins/).
 This hydra plugin essentially expands hydra's search path by the `conf` directory
-in the `mocasin_example_package`. This `conf` directory simply provides
-additional configurations for the `graph` and `trace` config groups. These in
-turn instruct hydra to instantiate the `ExampleGraph` and
-`ExampleTraceGenerator` classes defined in the `mocasin_graph_plugin.graph` and
-`mocasin_graph_plugin.trace` modules.
+in `mocasin_example_plugin`. This `conf` directory simply provides additional
+configurations for the `graph` and `trace` config groups. These in turn instruct
+hydra to instantiate the `ExampleGraph` and `ExampleTrace` classes defined in
+the `mocasin_example_plugin.graph` and `mocasin_example_plugin.trace` modules.
