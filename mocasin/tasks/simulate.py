@@ -40,7 +40,11 @@ def simulate(cfg):
     """
 
     trace_cfg = cfg["simtrace"]
-    simulation = hydra.utils.instantiate(cfg.simulation_type, cfg)
+    # Pass the job config directly so the factory can instantiate its components.
+    simulation_factory = hydra.utils.instantiate(
+        cfg.simulation_type, _partial_=True
+    )
+    simulation = simulation_factory(cfg)
 
     with simulation:
         if trace_cfg is not None and trace_cfg["file"] is not None:
