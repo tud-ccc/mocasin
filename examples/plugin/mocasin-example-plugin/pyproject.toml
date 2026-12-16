@@ -1,2 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mocasin-example-plugin"
+version = "0.1.0"
+dependencies = [
+    "mocasin",
+    "hydra-core",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "mocasin_example_plugin",
+    "mocasin_example_plugin.*",
+    "hydra_plugins.*",
+]
+exclude = ["*.test"]
+namespaces = true
+
 [tool.black]
 line-length = 80
