@@ -6,7 +6,7 @@ Mocasin sources are available from https://cc.inf.tu-dresden.de/gitlab/mocasin/m
 Dependencies
 ------------
 
-The mocasin package depends on python and virtualenv. We support Python 3.11 and Python 3.12. To use some of the numerical libraries included you also need BLAS+LAPACK.
+The mocasin package depends on python and virtualenv. We support Python 3.11 through 3.14. To use some of the numerical libraries included you also need BLAS+LAPACK.
 
 In a Debian-based system (e.g. Ubuntu), you can install these as follows:
 

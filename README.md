@@ -7,7 +7,7 @@ platforms.
 Installation
 ------------
 
-It is recommended to install mocasin within a virtual environment. Currently we support Python versions 3.11 and 3.12.
+It is recommended to install mocasin within a virtual environment. Currently we support Python 3.11 through 3.14.
 You can create a new environment with
 ```
 virtualenv -p python3 ~/virtualenvs/mocasin
