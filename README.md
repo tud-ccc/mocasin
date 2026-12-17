@@ -7,7 +7,7 @@ platforms.
 Installation
 ------------
 
-It is recommended to install mocasin within a virtual environment. Currently we support Python 3.11 through 3.14.
+It is recommended to install mocasin within a virtual environment. Currently we support Python 3.11 through 3.15.
 You can create a new environment with
 ```
 virtualenv -p python3 ~/virtualenvs/mocasin
@@ -47,6 +47,9 @@ Depending on your OS and your version of pip, you might need to install further
 dependencies in order to install Mocasin (or more accurately, to install some
 of the python packages Mocasin depends on). On Ubuntu, you might need to
 install `libboost-all-dev` and `lua5.3-dev`.
+
+When pip builds CVXOPT or h5py from source on Ubuntu, install
+`libblas-dev`, `liblapack-dev`, `libsuitesparse-dev`, and `libhdf5-dev`.
 
 Configuration
 -------------
