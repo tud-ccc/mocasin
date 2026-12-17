@@ -31,6 +31,9 @@ jobs:
             cmake \
             libboost-dev \
             libboost-graph-dev \
+            libblas-dev \
+            liblapack-dev \
+            libhdf5-dev \
             lua5.3 \
             liblua5.3-dev \
             luarocks
